@@ -1,0 +1,238 @@
+@import "tailwindcss";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+/* class 策略的暗色变体（shadcn 组件依赖 dark: 前缀） */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ---- Terminal-Engineering 设计令牌（暖黑 + 单一橙色强调） ---- */
+  --color-background: #131311;
+  --color-foreground: #f0efe9;
+  --color-card: #1a1a17;
+  --color-card-foreground: #f0efe9;
+  --color-popover: #1d1d1a;
+  --color-popover-foreground: #f0efe9;
+  --color-primary: #f0efe9;
+  --color-primary-foreground: #171714;
+  --color-secondary: #212120;
+  --color-secondary-foreground: #eceae3;
+  --color-muted: #1e1e1b;
+  --color-muted-foreground: #97948a;
+  --color-accent: #262623;
+  --color-accent-foreground: #f0efe9;
+  --color-destructive: #e5484d;
+  --color-destructive-foreground: #fafafa;
+  --color-border: #2a2a26;
+  --color-input: #2a2a26;
+  --color-ring: #d97757;
+
+  /* 唯一强调色：暖橙 */
+  --color-jr: #d97757;
+  --color-jr-bright: #e8906f;
+  --color-jr-dim: #a85c42;
+  --color-jr-soft: rgb(217 119 87 / 0.12);
+
+  --font-sans:
+    "PingFang SC", "Hiragino Sans GB", "MiSans", "Microsoft YaHei",
+    "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- 氛围背景：噪点 + 顶部微暖光（层次纵深） ---- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 75% 50% at 50% -10%,
+      rgb(217 119 87 / 0.11),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 90% 35%,
+      rgb(217 119 87 / 0.045),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 10% 65%,
+      rgb(217 119 87 / 0.03),
+      transparent 70%
+    );
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background-color: rgb(217 119 87 / 0.4);
+  color: #fff;
+}
+
+/* ---- 首屏网格背景（暖色调） ---- */
+.jr-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(240 239 233 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(240 239 233 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 78%);
+}
+
+/* ---- 渐变高光文字 ---- */
+.jr-text-gradient {
+  background: linear-gradient(135deg, #f5b094 0%, #d97757 50%, #ea8968 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- 等宽强调文字（eyebrow / 编号 / 标签） ---- */
+.jr-mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-jr);
+}
+
+/* ---- 卡片聚光 hover（GPU only） ---- */
+.jr-card {
+  position: relative;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.jr-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at 50% 0%,
+    rgb(217 119 87 / 0.12),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+.jr-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(217 119 87 / 0.45);
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5), 0 0 1px 1px rgb(217 119 87 / 0.2);
+}
+.jr-card:hover::before {
+  opacity: 1;
+}
+
+/* ---- 进场动画：stagger rise（GPU only） ---- */
+@keyframes jr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.jr-rise {
+  animation: jr-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--d, 0) * 80ms);
+}
+
+/* ---- 终端光标 ---- */
+@keyframes jr-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.jr-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--color-jr);
+  animation: jr-blink 1.1s steps(1) infinite;
+}
+
+/* ---- 导航栏链接 ---- */
+.jr-nav a {
+  color: var(--color-muted-foreground);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  position: relative;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+}
+.jr-nav a:hover {
+  color: var(--color-foreground);
+  background-color: var(--color-secondary);
+}
+
+/* ---- 滚动条 ---- */
+.jr-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.jr-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: #31312c;
+  transition: background-color 0.2s ease;
+}
+.jr-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #4a4a42;
+}
+.jr-scroll::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+textarea {
+  tab-size: 2;
+}
+
+/* ---- 无障碍：尊重减少动效 ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .jr-rise,
+  .jr-cursor {
+    animation: none;
+  }
+  .jr-card,
+  .jr-card::before {
+    transition: none;
+  }
+  .jr-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
