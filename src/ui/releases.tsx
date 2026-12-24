@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { cn, Icon, SectionHeader, Tag } from "./primitives";
 
 const FEATURES = [
@@ -55,10 +55,10 @@ export function ReleaseRadar({ githubUrl }: { githubUrl: string }) {
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <SectionHeader
           index="01"
-          label="Upstream Sync · v0.24.0"
+          label="What's New · v0.24.0"
           title={
             <>
-              上游更新了什么？
+              新版本更新了什么？
               <span className="ml-2 hidden font-mono text-[13px] font-normal tracking-normal text-muted-foreground md:inline">
                 / 0.20 → 0.24
               </span>
@@ -73,7 +73,6 @@ export function ReleaseRadar({ githubUrl }: { githubUrl: string }) {
               className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-lime"
             >
               CHANGELOG
-              <ArrowUpRight className="size-3.5" />
             </a>
           }
         />

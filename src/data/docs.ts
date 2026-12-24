@@ -953,7 +953,7 @@ function Link({ props }: { props: { href?: string; text: string } }) {
         callout: {
           type: "note",
           title: "版本提示",
-          message: "sanitizeUrl 已出现在上游源码与官方文档中，但 npm 上的 @json-render/core@0.24.0 尚未导出该函数。若当前使用 0.24.0，请先实现等价的 scheme 白名单校验，或等下一次发布后再直接导入。",
+          message: "sanitizeUrl 已出现在 GitHub 源码与官方文档中，但 npm 上的 @json-render/core@0.24.0 尚未导出该函数。若当前使用 0.24.0，请先实现等价的 scheme 白名单校验，或等下一次发布后再直接导入。",
         },
       },
     ],
@@ -1252,7 +1252,7 @@ const { spec, callServerTool } = useJsonRenderApp({ registry });`,
       },
       {
         heading: "Skills：让编程 Agent 直接上手",
-        text: "上游为每个包提供 Agent Skill，安装后 Cursor、Claude Code、Codex 等可自动生成符合规范的代码。0.24 新增 tui skill 并重写文档与贡献指南：",
+        text: "官方为每个包提供 Agent Skill，安装后 Cursor、Claude Code、Codex 等可自动生成符合规范的代码。0.24 新增 tui skill 并重写文档与贡献指南：",
         code: {
           title: "skills.sh",
           lang: "bash",
@@ -1394,7 +1394,7 @@ export function searchTopics(query: string) {
   });
 }
 
-/** 估算中文阅读时长（字 / 分钟） */
+/** 估算阅读时长（字 / 分钟） */
 export function readingMinutes(topic: DocTopic) {
   const chars = [
     topic.title,

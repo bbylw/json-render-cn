@@ -1,5 +1,5 @@
 /**
- * 演练场预设（与 0.24 上游能力同步）。
+ * 演练场预设（与 0.24 官方能力同步）。
  * 说明：这些 Spec 由 Playground 组件直接导入，不经过外层渲染器的参数表达式求值。
  */
 
@@ -193,7 +193,7 @@ export const presetFilteredList = {
     tasks: [
       { id: "t1", title: "翻译 TUI 文档", status: "todo", done: false },
       { id: "t2", title: "补齐 0.24 新 API", status: "todo", done: true },
-      { id: "t3", title: "发布中文站", status: "done", done: true },
+      { id: "t3", title: "发布站点", status: "done", done: true },
     ],
   },
   elements: {

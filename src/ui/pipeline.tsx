@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn, CodeBlock, Icon, SectionHeader, Tag } from "./primitives";
 
 type Step = {
@@ -236,7 +236,6 @@ export function PipelineSection() {
                 className="inline-flex items-center gap-1 transition-colors hover:text-lime"
               >
                 官方架构文档
-                <ArrowUpRight className="size-3" />
               </a>
             </div>
           </div>

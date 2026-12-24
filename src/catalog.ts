@@ -21,11 +21,11 @@ export const catalog = defineCatalog(schema, {
     },
     ReleaseRadar: {
       props: z.object({ githubUrl: z.string() }),
-      description: "0.24 上游更新雷达",
+      description: "0.24 版本更新雷达",
     },
     DocsHub: {
       props: z.object({}),
-      description: "交互式中文文档中心（18 篇精编文档 + 搜索）",
+      description: "交互式文档中心（18 篇精编文档 + 搜索）",
     },
     PlaygroundSection: {
       props: z.object({}),

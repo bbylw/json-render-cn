@@ -190,7 +190,7 @@ export function PackagesSection() {
               rel="noreferrer"
               className="shrink-0 font-mono text-[10.5px] text-muted-foreground transition-colors hover:text-lime"
             >
-              npmjs.com/org/json-render ↗
+              npmjs.com/org/json-render
             </a>
           </div>
         </div>

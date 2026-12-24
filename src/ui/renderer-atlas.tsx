@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { ArrowRight, Wand2 } from "lucide-react";
+import { Wand2 } from "lucide-react";
 import {
   rendererCats,
   rendererTargets,
@@ -135,7 +135,6 @@ export function RendererAtlas() {
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-2 font-mono text-[11px] text-secondary-foreground transition-colors hover:border-lime/40 hover:text-lime"
           >
             阅读自定义 Schema
-            <ArrowRight className="size-3.5" />
           </a>
         </div>
       </div>

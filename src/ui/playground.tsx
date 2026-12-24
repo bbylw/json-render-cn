@@ -389,7 +389,7 @@ export function PlaygroundSection() {
             rel="noreferrer"
             className="transition-colors hover:text-lime"
           >
-            对照上游 Playground ↗
+            对照官方 Playground
           </a>
         </div>
       </div>

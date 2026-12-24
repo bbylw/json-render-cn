@@ -9,7 +9,6 @@ import type { Spec } from "@json-render/core";
 import { createSpecStreamCompiler } from "@json-render/core";
 import { JSONUIProvider, Renderer } from "@json-render/react";
 import {
-  ArrowRight,
   Check,
   Copy,
   LayoutGrid,
@@ -29,7 +28,7 @@ const INSTALL_CMD =
   "npm install @json-render/core @json-render/react @json-render/shadcn";
 
 const METRICS = [
-  { value: "0.24.0", label: "同步上游版本" },
+  { value: "0.24.0", label: "官方版本" },
   { value: "31", label: "官方 npm 包" },
   { value: "18", label: "渲染目标" },
   { value: "8", label: "动态表达式" },
@@ -404,7 +403,7 @@ export function HeroSection({
                 Vercel Labs · Generative UI
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-1 font-mono text-[10px] text-muted-foreground">
-                官方中文站
+                已同步
                 <span className="text-lime">v{version}</span>
               </span>
             </div>
@@ -425,10 +424,9 @@ export function HeroSection({
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <a
                 href="#docs"
-                className="group inline-flex h-11 items-center gap-2 rounded-lg bg-lime px-5 text-[14px] font-semibold text-primary-foreground shadow-[0_0_32px_-8px_rgba(200,247,81,0.55)] transition-all hover:bg-lime-bright hover:shadow-[0_0_40px_-8px_rgba(200,247,81,0.7)] active:scale-[0.98]"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-lime px-5 text-[14px] font-semibold text-primary-foreground shadow-[0_0_32px_-8px_rgba(200,247,81,0.55)] transition-all hover:bg-lime-bright hover:shadow-[0_0_40px_-8px_rgba(200,247,81,0.7)] active:scale-[0.98]"
               >
                 阅读完整文档
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
                 href="#playground"
@@ -444,7 +442,7 @@ export function HeroSection({
                 className="inline-flex h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
               >
                 <GithubMark className="size-4" />
-                GitHub 上游源码
+                GitHub 源码
               </a>
             </div>
 

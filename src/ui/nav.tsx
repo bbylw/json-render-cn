@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn, GithubMark } from "./primitives";
 
 const LINKS = [
@@ -73,9 +73,6 @@ export function SiteNav({
           <span className="font-mono text-[15px] font-semibold tracking-tight">
             json-render
           </span>
-          <span className="hidden rounded border border-lime/25 bg-lime-soft px-1.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.12em] text-lime sm:inline">
-            中文
-          </span>
         </a>
 
         {/* 桌面导航 */}
@@ -113,7 +110,6 @@ export function SiteNav({
           >
             <GithubMark className="size-3.5" />
             <span className="hidden sm:inline">GitHub</span>
-            <ArrowUpRight className="size-3 text-muted-foreground" />
           </a>
           <button
             type="button"

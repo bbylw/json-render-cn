@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  ArrowUpRight,
   BookOpen,
   Check,
   ChevronLeft,
@@ -277,11 +276,11 @@ export function DocsHub() {
           index="02"
           label="Documentation · 18 Topics"
           title="一本读懂生成式 UI"
-          lead="精炼自上游官方文档体系，覆盖 Catalog 护栏、扁平 Spec、8 大表达式、流式协议、服务端渲染、TUI、Chat SDK、MCP 与 API 速查。"
+          lead="精炼自官方文档体系，覆盖 Catalog 护栏、扁平 Spec、8 大表达式、流式协议、服务端渲染、TUI、Chat SDK、MCP 与 API 速查。"
           aside={
             <>
               <Tag tone="lime">SYNCED · 0.24.0</Tag>
-              <Tag>中文精编</Tag>
+              <Tag>精编</Tag>
             </>
           }
         />
@@ -417,7 +416,7 @@ export function DocsHub() {
             <div className="flex items-center justify-between border-t border-border/60 px-4 py-2.5 font-mono text-[9.5px] text-[#586571]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-lime" />
-                upstream main
+                main 分支
               </span>
               <span>v0.24.0</span>
             </div>
@@ -551,8 +550,7 @@ export function DocsHub() {
             rel="noreferrer"
             className="inline-flex items-center gap-1 transition-colors hover:text-lime"
           >
-            对照上游英文文档
-            <ArrowUpRight className="size-3" />
+            对照英文文档
           </a>
         </div>
       </div>

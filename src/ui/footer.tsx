@@ -1,11 +1,10 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { GithubMark } from "./primitives";
 
 const COLS = [
   {
     title: "站内导航",
     links: [
-      { label: "中文文档中心", href: "#docs" },
+      { label: "文档中心", href: "#docs" },
       { label: "在线演练场", href: "#playground" },
       { label: "表达式实验室", href: "#expressions" },
       { label: "多端渲染矩阵", href: "#renderers" },
@@ -13,7 +12,7 @@ const COLS = [
     ],
   },
   {
-    title: "上游仓库",
+    title: "GitHub 仓库",
     links: [
       { label: "vercel-labs/json-render", href: "https://github.com/vercel-labs/json-render" },
       { label: "官方文档", href: "https://json-render.dev/docs" },
@@ -65,9 +64,6 @@ export function SiteFooter({
               <span className="font-mono text-[14px] font-semibold tracking-tight">
                 json-render
               </span>
-              <span className="rounded border border-lime/25 bg-lime-soft px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-lime">
-                中文站
-              </span>
             </div>
             <h2 className="text-balance text-[30px] font-semibold leading-[1.15] tracking-[-0.035em] sm:text-[38px]">
               提示词进，
@@ -79,10 +75,9 @@ export function SiteFooter({
             <div className="mt-6 flex flex-wrap gap-2.5">
               <a
                 href="#docs"
-                className="group inline-flex h-10 items-center gap-2 rounded-lg bg-lime px-4 text-[13px] font-semibold text-primary-foreground transition-colors hover:bg-lime-bright"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-lime px-4 text-[13px] font-semibold text-primary-foreground transition-colors hover:bg-lime-bright"
               >
                 进入文档中心
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
                 href={githubUrl}
@@ -91,8 +86,7 @@ export function SiteFooter({
                 className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface-2 px-4 font-mono text-[11.5px] text-secondary-foreground transition-colors hover:border-lime/40 hover:text-lime"
               >
                 <GithubMark className="size-3.5" />
-                上游源码
-                <ArrowUpRight className="size-3.5 text-muted-foreground" />
+                GitHub 源码
               </a>
             </div>
           </div>
@@ -139,7 +133,7 @@ export function SiteFooter({
         {/* 版权条 */}
         <div className="flex flex-col gap-2 border-t border-border/50 py-5 font-mono text-[10px] text-[#5d6a76] sm:flex-row sm:items-center sm:justify-between">
           <span>
-            {license} · 上游同步 v0.24.0 · 本页面由 json-render 自举渲染
+            {license} · 同步 v0.24.0 · 本页面由 json-render 自举渲染
           </span>
           <span className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5">
