@@ -1,124 +1,225 @@
 # json-render
 
-[vercel-labs/json-render](https://github.com/vercel-labs/json-render) 的文档与交互演示站，已同步至 **v0.24.0**。
+<p>
+  <a href="https://vercel.com/labs#labs-products"><img alt="Vercel Labs Product" src="https://img.shields.io/badge/LABS-PRODUCT-0a0a0a.svg?style=for-the-badge&amp;logo=Vercel&amp;labelColor=000000" height="28"></a>
+  <a href="https://www.npmjs.com/package/@json-render/core"><img alt="npm version: @json-render/core" src="https://img.shields.io/npm/v/%40json-render%2Fcore.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
+  <a href="https://github.com/vercel-labs/json-render/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/github/license/vercel-labs/json-render.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
+  <a href="https://www.npmjs.com/package/@json-render/core"><img alt="npm downloads per month: @json-render/core" src="https://img.shields.io/npm/dm/%40json-render%2Fcore.svg?style=for-the-badge&amp;labelColor=000000&amp;label=npm%20downloads" height="28"></a>
+</p>
 
-- 在线站点：<https://json-render.ndjp.net>
-- GitHub 仓库：<https://github.com/vercel-labs/json-render>
-- 本站仓库：<https://github.com/bbylw/json-render-cn>
+json-render 是一个生成式 UI 框架。AI 根据自然语言生成界面，json-render 则把受组件与动作目录（catalog）约束的 JSON Spec 渲染为界面。这份目录让生成的 UI 保持可预期、类型安全，且不执行任意代码。
 
-本站自身就是一份 json-render 应用：整页由一份 `siteSpec` 加一个 `registry` 经 `Renderer` 渲染；首屏流式演示、演练场与表达式实验室都通过嵌套 `JSONUIProvider + Renderer` 运行真实的官方包。
+json-render 本身不调用任何模型。你可以用任意 AI SDK 生成 Spec 并流式送入渲染器；SpecStream 会在模型仍在响应时逐步渲染界面。同一份目录可通用于 React、Vue、Svelte、Solid 与 React Native。
 
-## 站点内容
+## 安装
 
-| 区块 | 说明 |
-| --- | --- |
-| Hero · SpecForge | 用真实 `createSpecStreamCompiler()` 驱动 3 个 SpecStream 场景，逐条 RFC 6902 补丁实时渲染 |
-| 01 · 版本更新 | 0.24.0 亮点：TUI、服务端 / RSC 静态渲染、MCP 协议能力，以及 0.22–0.24 的次要特性 |
-| 02 · 文档 | 18 篇精编文档，5 大分类，全文搜索、分类筛选、小节目录与上下章翻页 |
-| 03 · 演练场 | 左侧手写 JSON Spec，右侧实时预览；内置 4 套预设，带 `JSON.parse` 与 `validateSpec` 双重提示 |
-| 04 · 原理 | Catalog → 提示词 → SpecStream → Renderer 四步循环，逐步展示编译器输出 |
-| 05 · 表达式实验室 | 6 组可交互沙盒：`$state`、`$bindState`、`$template`、`$cond`、`$computed`、`$item / $bindItem` |
-| 06 · 渲染矩阵 | 18 个渲染目标，可按 Web / 全栈 / 文档媒体 / 终端筛选 |
-| 07 · 生成模式 | Standalone 与 Inline 两种模式的代码与对话界面对照 |
-| 08 · 生态 | 31 个官方 npm 包，可按分类或关键字筛选，一键复制包名 |
-| Footer | 站内导航、官方与关联生态链接、巨幅 `JSON → UI` 字标 |
+使用 npm 安装核心包与一个渲染器：
 
-## 技术栈
-
-| 层 | 选型 |
-| --- | --- |
-| 运行时 / 包管理 | Bun 1.5 |
-| 构建 | Vite 8.4 + `@vitejs/plugin-react` 6 |
-| 框架 | React 19.3 + TypeScript 7.1 |
-| 样式 | Tailwind CSS 4.3（`@tailwindcss/vite`，`@source` 扫描 shadcn 组件类名） |
-| 渲染引擎 | `@json-render/core`、`@json-render/react`、`@json-render/shadcn`，均为 `0.24.0` |
-| 校验 / 图标 | Zod 4.6、lucide-react 1.96 |
-| 字体 | Space Grotesk Variable、JetBrains Mono（本地打包） |
-
-## 架构
-
-**混合自举**：整站由 `siteSpec` 驱动，各区块拆成独立 React 组件，并作为自定义目录类型注册到 `catalog` 与 `registry`；区块内部的演示再通过嵌套 `Renderer` 复用同一份 `registry`。
-
-```
-src/
-├── App.tsx                  # SiteRegistryContext + JSONUIProvider + Renderer(siteSpec)
-├── catalog.ts               # defineCatalog：shadcn 组件 + 11 个站点组件
-├── registry.tsx             # defineRegistry：shadcn 实现 + 站点组件包装
-├── specs/site.ts            # 整站 Spec（root Stack + 11 个区块节点）
-├── data/
-│   ├── docs.ts              # 18 篇文档、5 个分类、搜索与阅读时长
-│   ├── ecosystem.ts         # 18 个渲染目标、31 个 npm 包
-│   └── presets.ts           # 演练场 4 套预设 Spec
-├── ui/
-│   ├── site-context.ts      # SiteRegistryContext：避免 registry 与 UI 循环依赖
-│   ├── primitives.tsx       # Icon、CodeBlock、CopyButton、SectionHeader、Tag、highlight
-│   ├── nav.tsx              # 导航、滚动进度、章节高亮、移动菜单
-│   ├── hero.tsx             # SpecForge 流式首屏
-│   ├── releases.tsx         # 01 版本更新
-│   ├── docs.tsx             # 02 文档
-│   ├── playground.tsx       # 03 演练场
-│   ├── pipeline.tsx         # 04 原理
-│   ├── expression-lab.tsx   # 05 表达式实验室
-│   ├── renderer-atlas.tsx   # 06 渲染矩阵
-│   ├── modes.tsx            # 07 生成模式
-│   ├── packages.tsx         # 08 生态
-│   └── footer.tsx
-└── index.css                # 设计令牌、工具类与动效
+```console
+$ npm install @json-render/core @json-render/react
 ```
 
-设计语言（SpecForge）：深空黑 `#07090b` + 信号青柠 `#c8f751`，辅以离子紫 `#9182ff`、青色 `#5be2ff` 与琥珀 `#ffb454`；细网格、点阵、扫描线、shimmer、marquee 与巨型描边字标。支持 `prefers-reduced-motion`。
+React 渲染器需要 React 19 与 Zod 4。若使用模型生成 Spec，还需要安装 Vercel AI SDK（`ai`）。各目标平台的包与 peer 依赖见[安装](https://json-render.dev/docs/installation)。
 
-## 本地开发
+## 软件包
 
-```bash
-bun install
-bun run dev        # 开发服务器
-bun run typecheck  # tsc --noEmit
-bun run build      # 生产构建到 dist/
-bun run preview    # 预览构建产物
+每个渲染器都将受目录约束的 Spec 转换为面向某一平台或格式的输出。所有公开包均发布在 `@json-render` 作用域下：
+
+| 包 | 说明 |
+| --- | --- |
+| `@json-render/core` | Schema、目录、AI 提示词、动态 props 与 SpecStream 工具 |
+| `@json-render/react` | React 渲染器、上下文与 hooks |
+| `@json-render/vue` | Vue 3 渲染器、组合式函数与 Provider |
+| `@json-render/svelte` | 基于 runes 响应式的 Svelte 5 渲染器 |
+| `@json-render/solid` | 具备细粒度响应式上下文的 SolidJS 渲染器 |
+| `@json-render/shadcn` | 36 个预构建 shadcn/ui 组件（Radix UI + Tailwind CSS） |
+| `@json-render/shadcn-svelte` | 36 个预构建 shadcn-svelte 组件（Svelte 5 + Tailwind CSS） |
+| `@json-render/react-three-fiber` | 用于 3D 场景的 React Three Fiber 渲染器，支持高斯泼溅 |
+| `@json-render/react-native` | 内置标准移动端组件的 React Native 渲染器 |
+| `@json-render/next` | 用于完整应用的 Next.js 渲染器，支持路由、布局、SSR 与元数据 |
+| `@json-render/tanstack-start` | 用于完整应用的 TanStack Start 渲染器，支持路由、布局、SSR 与 head 元数据 |
+| `@json-render/remotion` | 带时间线 schema 的 Remotion 视频渲染器 |
+| `@json-render/react-pdf` | 用于 PDF 文档的 React PDF 渲染器 |
+| `@json-render/react-email` | 用于 HTML 与纯文本邮件的 React Email 渲染器 |
+| `@json-render/chat` | 用于 Slack、Teams、Discord 与 Google Chat 卡片的 Chat SDK 渲染器 |
+| `@json-render/ink` | 带内置组件的 Ink 终端渲染器，用于交互式 TUI |
+| `@json-render/tui` | 基于 Vercel Labs `tui` 与 `tui/agent` 的可原生编译 TUI 渲染器 |
+| `@json-render/image` | 通过 Satori 输出 SVG 与 PNG 的图像渲染器（OG 图、社交卡片） |
+| `@json-render/directives` | 预置指令：`$format`、`$math`、`$concat`、`$count`、`$truncate`、`$pluralize`、`$join` 与 `$t`（i18n） |
+| `@json-render/codegen` | 从 json-render UI 树生成代码的工具 |
+| `@json-render/devtools` | 框架无关的 devtools 核心，含面板 UI、事件存储、拾取器与流式监听 |
+| `@json-render/devtools-react` | `@json-render/devtools` 的 React 适配器，提供开箱即用的 `<JsonRenderDevtools />` 组件 |
+| `@json-render/devtools-vue` | `@json-render/devtools` 的 Vue 适配器 |
+| `@json-render/devtools-svelte` | `@json-render/devtools` 的 Svelte 适配器 |
+| `@json-render/devtools-solid` | `@json-render/devtools` 的 SolidJS 适配器 |
+| `@json-render/redux` | `StateStore` 的 Redux 与 Redux Toolkit 适配器 |
+| `@json-render/zustand` | `StateStore` 的 Zustand 适配器 |
+| `@json-render/jotai` | `StateStore` 的 Jotai 适配器 |
+| `@json-render/xstate` | `StateStore` 的 XState Store atom 适配器 |
+| `@json-render/mcp` | 面向 Claude、ChatGPT、Cursor 与 VS Code 的 MCP Apps 集成 |
+| `@json-render/yaml` | 带流式解析器、编辑模式与 AI SDK 转换的 YAML 传输格式 |
+
+## 构建界面
+
+定义一个组件目录，声明 AI 可用的组件（`catalog.ts`）：
+
+```typescript
+import { defineCatalog } from "@json-render/core";
+import { schema } from "@json-render/react/schema";
+import { z } from "zod";
+
+export const catalog = defineCatalog(schema, {
+  components: {
+    Card: {
+      props: z.object({ title: z.string() }),
+      slots: ["default"],
+      description: "Container for grouping content",
+    },
+    Button: {
+      props: z.object({ label: z.string() }),
+      description: "Clickable button that emits a press event",
+    },
+  },
+});
 ```
 
-## 文档体系
+用 `defineRegistry` 把目录里的每个类型映射到组件（`registry.tsx`）：
 
-| 分类 | 篇目 |
-| --- | --- |
-| 起步（1） | 生成式 UI 与整体架构 |
-| 核心概念（7） | Catalog / Schema / Registry、Spec 扁平树、数据绑定与 8 大表达式、计算值与指令、条件可见性、Watchers 与动作、表单校验 |
-| 渲染与流式（6） | SpecStream 流式协议、Standalone 与 Inline、多端渲染矩阵与安全、服务端与 RSC 渲染、TUI 原生终端渲染器、Chat SDK 消息卡片 |
-| 集成与协议（2） | MCP Apps 集成、AI SDK 与协议生态 |
-| 工具与参考（2） | Devtools / Codegen、API 速查 |
+```tsx
+import { defineRegistry } from "@json-render/react";
+import { catalog } from "./catalog";
 
-## 生态概览
+export const { registry } = defineRegistry(catalog, {
+  components: {
+    Card: ({ props, children }) => (
+      <div className="card">
+        <h3>{props.title}</h3>
+        {children}
+      </div>
+    ),
+    Button: ({ props, emit }) => (
+      <button onClick={() => emit("press")}>{props.label}</button>
+    ),
+  },
+});
+```
 
-**18 个渲染目标**：React、Vue、Svelte、SolidJS、shadcn/ui、shadcn-svelte、Next.js、TanStack Start（0.24）、React Native、Chat SDK（0.22）、SwiftUI（0.23）、Remotion、React PDF、React Email、Image、React Three Fiber、Ink、TUI（0.24）。
+AI 会生成这样的 JSON Spec：
 
-**31 个 npm 包**：核心（core）、渲染器（react / vue / svelte / solid / react-native / next / tanstack-start / remotion / react-pdf / react-email / chat / ink / tui / image / react-three-fiber）、组件库（shadcn / shadcn-svelte）、能力（directives / codegen / mcp / yaml）、Devtools（devtools 及 react / vue / svelte / solid 适配）、状态（redux / zustand / jotai / xstate）。
+```json
+{
+  "root": "card-1",
+  "elements": {
+    "card-1": {
+      "type": "Card",
+      "props": { "title": "Revenue" },
+      "children": ["button-1"]
+    },
+    "button-1": {
+      "type": "Button",
+      "props": { "label": "Refresh" },
+      "children": []
+    }
+  }
+}
+```
 
-**SwiftPM**：JSONRender（JSONRenderCore · JSONRenderSwiftUI · JSONRenderCatalog，0.23+）。
+渲染这份 Spec：
 
-## 版本同步要点（0.21 → 0.24）
+```tsx
+import { JSONUIProvider, Renderer, type Spec } from "@json-render/react";
+import { registry } from "./registry";
 
-- **0.24**：`@json-render/tui` 原生终端渲染器（16 组件、`runTui`、显式 Session 状态机、`tui/agent` MCP 控制）；`evaluateStaticSpec`；React / Vue / Svelte / Solid 的 `/server` 入口与 `renderPage`（Next.js、TanStack Start）；`@json-render/mcp` 新增 `/tasks`、`/elicitation`、`/events`、`/webmcp`；`onSuccess` / `onError` 支持步骤数组；`$value` 与含指令的比较操作数。
-- **0.23**：SwiftUI JSONRender 渲染器。
-- **0.22**：`@json-render/chat`（Chat SDK 卡片）；shadcn 组件集扩展至 36 个。
-- **0.21**：TanStack Start 渲染器；React peer 兼容 18 / 19；`$t` / `$truncate` 修复。
+export function GeneratedUI({ spec }: { spec: Spec }) {
+  return (
+    <JSONUIProvider registry={registry} initialState={spec.state}>
+      <Renderer spec={spec} registry={registry} />
+    </JSONUIProvider>
+  );
+}
+```
 
-### 已知版本差异
+`JSONUIProvider` 为 `Renderer` 与渲染出的组件提供状态、可见性、动作与校验上下文。[快速上手](https://json-render.dev/docs/quick-start)展示了如何接好各个 Provider 与自定义处理器。
 
-`sanitizeUrl` 已出现在 GitHub 源码（`packages/core/src/url.ts`）与官方文档，但 npm 上的 `@json-render/core@0.24.0` 尚未导出该函数（exports 只有 `.` 与 `./store-utils`）。站点「自定义渲染器」一节的文档已用提示说明，请暂时自行实现 scheme 白名单校验。
+## 用 AI 生成
 
-## 部署
+创建一个流式 API 路由。`catalog.prompt()` 会返回一段系统提示词，描述你的组件、props schema、动作与 Spec 格式：
 
-推送到 `main` 后由 GitHub Actions 构建并发布到 GitHub Pages，自定义域名见 `public/CNAME`（`json-render.ndjp.net`）。
+```typescript
+// app/api/generate/route.ts
+import { streamText } from "ai";
+import { catalog } from "@/lib/catalog";
 
-## 版本同步流程
+export async function POST(req: Request) {
+  const { prompt } = await req.json();
+  const result = streamText({
+    model: "anthropic/claude-haiku-4.5",
+    system: catalog.prompt(),
+    prompt,
+  });
+  return result.toTextStreamResponse();
+}
+```
 
-1. 拉取官方仓库最新提交，核对 `packages/*/package.json` 版本与 `apps/web/content/docs` 文档变更。
-2. 升级 `@json-render/*` 与其余依赖，按官方变更更新 `src/data/*`、`src/ui/*`。
-3. `bun run typecheck && bun run build`，并用 `bun run dev` 检查流式首屏、演练场、表达式实验室与移动端布局。
-4. 更新本 README 的版本号与同步要点，提交并推送。
+在客户端，`useUIStream` 负责发送提示词，并在数据块到达时构建 Spec：
 
-## 许可与致谢
+```tsx
+import { JSONUIProvider, Renderer, useUIStream } from "@json-render/react";
+import { registry } from "./registry";
 
-- 本站代码以 Apache-2.0 发布。
-- 文档与设计源自官方仓库 [vercel-labs/json-render](https://github.com/vercel-labs/json-render)（Apache-2.0），演示组件来自官方 `@json-render/*` 包。
+export function GeneratedUI() {
+  const { spec, isStreaming, send } = useUIStream({ api: "/api/generate" });
+
+  return (
+    <>
+      <button disabled={isStreaming} onClick={() => send("Show revenue")}>
+        Generate
+      </button>
+      <JSONUIProvider registry={registry} initialState={spec?.state}>
+        <Renderer spec={spec} registry={registry} loading={isStreaming} />
+      </JSONUIProvider>
+    </>
+  );
+}
+```
+
+## 使用预构建组件
+
+`@json-render/shadcn` 为 36 个 shadcn/ui 组件提供定义及对应的实现，无需从零搭建：
+
+```typescript
+import { defineCatalog } from "@json-render/core";
+import { schema } from "@json-render/react/schema";
+import { shadcnComponentDefinitions } from "@json-render/shadcn/catalog";
+
+const catalog = defineCatalog(schema, {
+  components: {
+    Card: shadcnComponentDefinitions.Card,
+    Stack: shadcnComponentDefinitions.Stack,
+    Heading: shadcnComponentDefinitions.Heading,
+    Button: shadcnComponentDefinitions.Button,
+  },
+  actions: {},
+});
+```
+
+把它与 `@json-render/core`、`@json-render/react` 一同安装，再用 `defineRegistry` 以相同名称注册来自 `@json-render/shadcn` 的实现。需要 Tailwind CSS；详见 [shadcn API 参考](https://json-render.dev/docs/api/shadcn)。
+
+## 文档
+
+- [简介](https://json-render.dev/docs)：什么是生成式 UI，以及 json-render 如何工作。
+- [快速上手](https://json-render.dev/docs/quick-start)：从目录到流式 UI 的完整应用。
+- [目录（Catalog）](https://json-render.dev/docs/catalog)：定义 AI 可用的组件与动作。
+- [渲染器](https://json-render.dev/docs/renderers)：支持的目标平台与平台配置。
+- [流式渲染](https://json-render.dev/docs/streaming)：在模型响应时逐步渲染 Spec。
+- [数据绑定](https://json-render.dev/docs/data-binding)：把 props 连接到状态，并串联动作。
+- [Jev（实验性）](https://json-render.dev/docs/jev)：用决策模型组合 Spec。
+- [API 参考](https://json-render.dev/docs/api/core)：各包 API，从 core 开始。
+- [在线示例](https://json-render.dev/examples)：渲染器与集成的演示。
+- [可运行示例](https://github.com/vercel-labs/json-render/tree/main/examples)：官方仓库中的应用。
+
+要在本地运行示例，先安装依赖，再用 `pnpm install` 与 `pnpm dev` 启动工作区。`dev` 脚本需要 [portless](https://github.com/vercel-labs/portless)；文档与演练场运行在 http://json-render.localhost:1355。
+
+## 贡献
+
+本地开发方式、仓库结构与 Pull Request 规范见官方仓库的 [CONTRIBUTING.md](https://github.com/vercel-labs/json-render/blob/main/CONTRIBUTING.md)。问题反馈请提交到 [GitHub Issues](https://github.com/vercel-labs/json-render/issues)。
